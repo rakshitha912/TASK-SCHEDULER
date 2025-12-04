@@ -1,0 +1,36 @@
+CREATE TABLE `dms_publish_status` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `docid` int NOT NULL,
+  `filename` text,
+  `publish_status` varchar(50) DEFAULT NULL,
+  `publish_message` text,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=472 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+INSERT INTO dms_publish_status (docid, filename, publish_status, publish_message)
+VALUES
+(101, 'document_A.pdf', '0', 'Pending processing'),
+(102, 'document_B.pdf', '0', 'Failed during publishing'),
+(103, 'document_C.pdf', '1', 'Successfully published'),
+(104, 'document_D.pdf', '0', 'Retry required'),
+(105, 'document_E.pdf', '1', 'Published successfully');
+
+SELECT 
+    docid,
+    filename,
+    publish_message,
+    created_at
+FROM 
+    dms_publish_status
+WHERE 
+    publish_status = '0'
+    AND TIMESTAMPDIFF(DAY, created_at, NOW()) <= 1;
+    
+    SELECT COUNT(*) AS pending_docs
+FROM UploadDocuments
+WHERE upload_time < DATE_SUB(NOW(), INTERVAL 1 MINUTE)
+AND status = 'Pending';
+
+    
+  
